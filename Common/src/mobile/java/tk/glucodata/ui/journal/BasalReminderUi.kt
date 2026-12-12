@@ -2,6 +2,7 @@
 
 package tk.glucodata.ui.journal
 
+import tk.glucodata.ui.components.StyledCheckbox
 import tk.glucodata.ui.designsystem.LocalSkin
 import tk.glucodata.ui.designsystem.radius
 
@@ -102,7 +103,7 @@ internal fun BasalPlanRow(preset: JournalInsulinPreset, manual: Boolean, linked:
         if (manual && active != null) for (slot in active.slots(today)) {
             val occurrence = active.occurrence(today,slot)
             ListItem(headlineContent = { Text(stringResource(R.string.basal_link) + " · " + clock(slot)) },
-            trailingContent = { Checkbox(linked == occurrence,{ onLink(if (it) occurrence else null) }) }, modifier = Modifier.clickable { onLink(if (linked == occurrence) null else occurrence) })
+            trailingContent = { StyledCheckbox(linked == occurrence,{ onLink(if (it) occurrence else null) }) }, modifier = Modifier.clickable { onLink(if (linked == occurrence) null else occurrence) })
         }
     }
     if (editing) ReminderEditor(preset, BasalReminder.savedPlan(context, preset.id), { editing = false }) {

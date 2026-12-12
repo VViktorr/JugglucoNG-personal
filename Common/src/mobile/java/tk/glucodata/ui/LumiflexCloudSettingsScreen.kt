@@ -1,5 +1,6 @@
 package tk.glucodata.ui
 
+import tk.glucodata.ui.components.StyledRadioButton
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -214,7 +215,7 @@ internal fun LumiflexCloudSettingsContent(
                                 role = androidx.compose.ui.semantics.Role.RadioButton, onClick = { onProvider(row) })
                                 .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                RadioButton(selected = row.dataProviderId == state.providerId, onClick = null, enabled = usable && state.providersLoaded)
+                                StyledRadioButton(selected = row.dataProviderId == state.providerId, onClick = null, enabled = usable && state.providersLoaded)
                                 Text(row.providerAlias.ifBlank { lumiflexAccountLabel(row.providerUserName) },
                                     style = MaterialTheme.typography.titleMedium)
                             }

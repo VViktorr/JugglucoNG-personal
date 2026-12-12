@@ -1,6 +1,7 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
 package tk.glucodata.ui.journal
+import tk.glucodata.ui.components.StyledRadioButton
 import tk.glucodata.ui.components.rememberExpandedModalSheetState
 
 import androidx.compose.animation.core.animateDpAsState
@@ -67,7 +68,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -630,7 +630,7 @@ private fun InsulinChartStylePickerDialog(
                             .padding(horizontal = 24.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(selected = current == style, onClick = null)
+                        StyledRadioButton(selected = current == style, onClick = null)
                         Spacer(Modifier.width(16.dp))
                         Text(stringResource(style.labelRes()), style = MaterialTheme.typography.bodyLarge)
                     }

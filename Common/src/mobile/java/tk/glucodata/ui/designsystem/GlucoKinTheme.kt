@@ -43,7 +43,9 @@ internal object Design {
         prefs.getInt("customAccent", 0xFF00897B.toInt()), prefs.getBoolean("navLabels", true),
         prefs.getInt("switchCorners", 50),
         prefs.getInt("tileIconDp", 24),
-        prefs.getInt("navIconDp", 24)))
+        prefs.getInt("navIconDp", 24),
+        prefs.getInt("sliderPercent", 100),
+        prefs.getInt("choicePercent", 100)))
         private set
     var styles by mutableStateOf(read())
         private set
@@ -64,7 +66,9 @@ internal object Design {
             .putBoolean("navLabels", options.navLabels)
             .putInt("switchCorners", options.switchCorners)
             .putInt("tileIconDp", options.tileIconDp)
-            .putInt("navIconDp", options.navIconDp).apply()
+            .putInt("navIconDp", options.navIconDp)
+            .putInt("sliderPercent", options.sliderPercent)
+            .putInt("choicePercent", options.choicePercent).apply()
         controls = options
         accent = color
         styles = values.toMap()

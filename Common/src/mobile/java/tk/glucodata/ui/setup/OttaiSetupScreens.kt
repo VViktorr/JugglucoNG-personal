@@ -8,6 +8,7 @@
 
 package tk.glucodata.ui.setup
 
+import tk.glucodata.ui.components.StyledRadioButton
 import android.content.Intent
 import android.nfc.NfcAdapter
 import android.provider.Settings
@@ -69,7 +70,6 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -833,7 +833,7 @@ private fun OttaiSmsCountryDialog(
                             .padding(horizontal = 24.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        RadioButton(selected = country == current, onClick = null)
+                        StyledRadioButton(selected = country == current, onClick = null)
                         Spacer(Modifier.width(16.dp))
                         Text(
                             stringResource(country.labelRes()) + " (" + country.prefix + ")",

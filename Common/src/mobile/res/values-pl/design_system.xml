@@ -73,4 +73,7 @@
     <string name="design_switch_sample">Wypróbuj przełącznik</string>
     <string name="design_tile_size">Rozmiar ikon na kartach</string>
     <string name="design_nav_size">Rozmiar ikon nawigacji</string>
+    <string name="design_inputs">Suwaki i pola wyboru</string>
+    <string name="design_slider_height">Wysokość suwaków</string>
+    <string name="design_choice_size">Rozmiar symboli wyboru</string>
 </resources>

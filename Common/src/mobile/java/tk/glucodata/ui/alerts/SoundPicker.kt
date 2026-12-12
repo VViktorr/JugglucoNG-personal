@@ -1,5 +1,6 @@
 package tk.glucodata.ui.alerts
 
+import tk.glucodata.ui.components.StyledRadioButton
 import tk.glucodata.ui.components.IconButtonTooltip
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ButtonDefaults
@@ -27,7 +28,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -335,7 +335,7 @@ private fun SoundRow(
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        RadioButton(selected = isSelected, onClick = onClick)
+        StyledRadioButton(selected = isSelected, onClick = onClick)
         Text(
             text = title,
             modifier = Modifier.weight(1f).padding(start = 8.dp),

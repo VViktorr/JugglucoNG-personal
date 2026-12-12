@@ -1,5 +1,6 @@
 package tk.glucodata.ui
 
+import tk.glucodata.ui.components.StyledRadioButton
 import tk.glucodata.ui.components.ControlledSlider
 
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -183,7 +184,7 @@ internal fun DataSmoothingSettingsContent(
                         onClick = { if (!selected) onTrendChange(mode) }).padding(vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    androidx.compose.material3.RadioButton(selected = selected, onClick = null)
+                    StyledRadioButton(selected = selected, onClick = null)
                     Text(stringResource(title), modifier = Modifier.padding(start = 12.dp))
                 }
             }

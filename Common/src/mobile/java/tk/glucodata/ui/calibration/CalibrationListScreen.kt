@@ -1,5 +1,6 @@
 package tk.glucodata.ui.calibration
 
+import tk.glucodata.ui.components.StyledRadioButton
 import tk.glucodata.ui.components.rememberAdaptiveModalSheetState
 
 import androidx.compose.material3.FilledTonalIconButton
@@ -878,7 +879,7 @@ private fun CalibrationAlgorithmCard(
                                 modifier = Modifier.width(leadingGrid),
                                 contentAlignment = Alignment.Center
                             ) {
-                                RadioButton(
+                                StyledRadioButton(
                                     selected = isSelected,
                                     onClick = { onSelectAlgorithm(algorithm) }
                                 )

@@ -2,6 +2,7 @@
 
 package tk.glucodata.ui
 
+import tk.glucodata.ui.components.StyledRadioButton
 import tk.glucodata.ui.util.appButtonShapes
 import tk.glucodata.ui.components.RevealSettingsSearchAnchor
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -40,7 +41,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BasicAlertDialog
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -395,7 +395,7 @@ private fun WatchForwardingPickerDialog(
                             .padding(horizontal = 24.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(selected = selected == value, onClick = null)
+                        StyledRadioButton(selected = selected == value, onClick = null)
                         Spacer(Modifier.width(16.dp))
                         Text(label, style = MaterialTheme.typography.bodyLarge)
                     }
@@ -910,7 +910,7 @@ fun WearOsConfigScreen(navController: NavController) {
                             },
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            RadioButton(selected = watchIconMode == mode, onClick = null)
+                            StyledRadioButton(selected = watchIconMode == mode, onClick = null)
                             Spacer(Modifier.width(12.dp))
                             Text(stringResource(label))
                         }

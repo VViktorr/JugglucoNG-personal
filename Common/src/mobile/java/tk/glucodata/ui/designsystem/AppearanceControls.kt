@@ -1,5 +1,6 @@
 package tk.glucodata.ui.designsystem
 
+import tk.glucodata.ui.components.StyledRadioButton
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.selection.selectable
@@ -18,6 +19,8 @@ import tk.glucodata.R
 import tk.glucodata.composeFamily
 import tk.glucodata.ui.ThemeMode
 import tk.glucodata.ui.components.StyledSwitch
+import tk.glucodata.ui.components.StyledCheckbox
+import tk.glucodata.ui.components.sliderDrawing
 
 @Composable
 internal fun ProfileToggle(label: Int, checked: Boolean, mark: Boolean, enabled: Boolean = true, change: (Boolean) -> Unit) {
@@ -31,7 +34,7 @@ internal fun ProfileToggle(label: Int, checked: Boolean, mark: Boolean, enabled:
 @Composable
 internal fun ProfileSlider(label: Int, value: Int, max: Int, suffix: String, min: Int = 0, change: (Int) -> Unit) {
     Text(stringResource(label) + " · " + value + suffix)
-    Slider(value.toFloat(), { change(it.roundToInt()) }, valueRange = min.toFloat()..max.toFloat())
+    Slider(value.toFloat(), { change(it.roundToInt()) }, modifier = Modifier.sliderDrawing(), valueRange = min.toFloat()..max.toFloat())
 }
 
 @Composable
@@ -151,8 +154,26 @@ internal fun MotionOptions(options: Controls, change: (Controls) -> Unit) {
         Row(Modifier.fillMaxWidth().selectable(selected = options.motion == index, role = Role.RadioButton,
             onClick = { change(options.copy(motion = index)) }).heightIn(min = 48.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            RadioButton(selected = options.motion == index, onClick = null)
+            StyledRadioButton(selected = options.motion == index, onClick = null)
             Text(stringResource(label), Modifier.padding(start = 12.dp))
+        }
+    }
+}
+
+@Composable
+internal fun InputOptions(options: Controls, change: (Controls) -> Unit) {
+    CompositionLocalProvider(LocalPreviewControls provides options) {
+        ProfileSlider(R.string.design_slider_height, options.sliderPercent, 115, "%", 65) {
+            change(options.copy(sliderPercent = it))
+        }
+        ProfileSlider(R.string.design_choice_size, options.choicePercent, 115, "%", 85) {
+            change(options.copy(choicePercent = it))
+        }
+        Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+            StyledRadioButton(selected = true, onClick = null)
+            StyledRadioButton(selected = false, onClick = null)
+            StyledCheckbox(checked = true, onCheckedChange = null)
+            StyledCheckbox(checked = false, onCheckedChange = null)
         }
     }
 }

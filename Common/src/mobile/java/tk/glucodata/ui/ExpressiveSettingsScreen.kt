@@ -2,6 +2,7 @@
 
 package tk.glucodata.ui
 
+import tk.glucodata.ui.components.StyledRadioButton
 import tk.glucodata.ui.designsystem.*
 
 import tk.glucodata.ui.components.ControlledSlider
@@ -1632,7 +1633,7 @@ private fun UnitPickerDialog(isMmol: Boolean, onSelect: (Int) -> Unit, onDismiss
                             .padding(horizontal = 24.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(selected = (if (isMmol) 1 else 2) == value, onClick = null)
+                        StyledRadioButton(selected = (if (isMmol) 1 else 2) == value, onClick = null)
                         Spacer(Modifier.width(16.dp))
                         Text(label, style = MaterialTheme.typography.bodyLarge)
                     }
@@ -1683,7 +1684,7 @@ private fun ThemePickerDialog(current: ThemeMode, onSelect: (ThemeMode) -> Unit,
                     }
                     Row(Modifier.fillMaxWidth().clickable { choice = mode }.padding(vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically) {
-                        RadioButton(selected = choice == mode, onClick = null)
+                        StyledRadioButton(selected = choice == mode, onClick = null)
                         Text(stringResource(label), Modifier.padding(start = 12.dp))
                     }
                 }
@@ -1731,7 +1732,7 @@ internal fun SensorHandoverActionPickerDialog(
                             .padding(horizontal = 24.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(selected = currentAction == value, onClick = null)
+                        StyledRadioButton(selected = currentAction == value, onClick = null)
                         Spacer(Modifier.width(16.dp))
                         Text(label, style = MaterialTheme.typography.bodyLarge)
                     }
@@ -1787,7 +1788,7 @@ internal fun PreviewWindowPickerDialog(
                             .padding(horizontal = 24.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(selected = currentMode == value, onClick = null)
+                        StyledRadioButton(selected = currentMode == value, onClick = null)
                         Spacer(Modifier.width(16.dp))
                         Text(label, style = MaterialTheme.typography.bodyLarge)
                     }

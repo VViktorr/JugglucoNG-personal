@@ -2,6 +2,8 @@
 
 package tk.glucodata.ui
 
+import tk.glucodata.ui.components.StyledCheckbox
+import tk.glucodata.ui.components.StyledRadioButton
 import tk.glucodata.ui.designsystem.LocalSkin
 import tk.glucodata.ui.designsystem.radius
 
@@ -1070,7 +1072,7 @@ fun SensorCard(
                         Text(stringResource(R.string.disconnect_sensor_desc))
                         Spacer(modifier = Modifier.height(8.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Checkbox(
+                            StyledCheckbox(
                                 checked = removeHistoryChecked,
                                 onCheckedChange = { removeHistoryChecked = it }
                             )
@@ -1088,7 +1090,7 @@ fun SensorCard(
                                     ),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Checkbox(
+                                StyledCheckbox(
                                     checked = forgetOttaiChecked,
                                     onCheckedChange = null,
                                     modifier = Modifier.minimumInteractiveComponentSize()
@@ -1153,7 +1155,7 @@ fun SensorCard(
                     Text(stringResource(R.string.reconnect_sensor_desc))
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(
+                        StyledCheckbox(
                             checked = wipeDataChecked,
                             onCheckedChange = { wipeDataChecked = it }
                         )
@@ -1161,7 +1163,7 @@ fun SensorCard(
                     }
                     if (sensor.isIcan) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Checkbox(
+                            StyledCheckbox(
                                 checked = rePairChecked,
                                 onCheckedChange = { rePairChecked = it }
                             )
@@ -1329,7 +1331,7 @@ fun SensorCard(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.clickable { keepAutoCalChecked = !keepAutoCalChecked }
                         ) {
-                            Checkbox(
+                            StyledCheckbox(
                                 checked = keepAutoCalChecked,
                                 onCheckedChange = { keepAutoCalChecked = it }
                             )
@@ -1635,7 +1637,7 @@ fun SensorCard(
                                     )
                                 }
                                 Spacer(modifier = Modifier.width(16.dp))
-                                RadioButton(selected = selected, onClick = null)
+                                StyledRadioButton(selected = selected, onClick = null)
                             }
                         }
                     }

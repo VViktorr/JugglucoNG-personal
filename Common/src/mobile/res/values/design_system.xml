@@ -73,4 +73,7 @@
     <string name="design_switch_sample">Try the switch</string>
     <string name="design_tile_size">Card icon size</string>
     <string name="design_nav_size">Navigation icon size</string>
+    <string name="design_inputs">Sliders and selection controls</string>
+    <string name="design_slider_height">Slider height</string>
+    <string name="design_choice_size">Selection indicator size</string>
 </resources>

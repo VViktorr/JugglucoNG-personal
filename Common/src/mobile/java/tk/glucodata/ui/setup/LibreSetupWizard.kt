@@ -1,5 +1,6 @@
 package tk.glucodata.ui.setup
 
+import tk.glucodata.ui.components.StyledRadioButton
 import tk.glucodata.ui.components.SensorWizardHero
 import tk.glucodata.ui.components.rememberSensorHeroCompact
 import androidx.compose.material3.LinearWavyProgressIndicator
@@ -42,7 +43,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -745,7 +745,7 @@ private fun LibreSetupAdvancedSection(
                             modifier = Modifier.width(48.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            RadioButton(
+                            StyledRadioButton(
                                 selected = isSelected,
                                 onClick = { onModeSelected(mode) }
                             )

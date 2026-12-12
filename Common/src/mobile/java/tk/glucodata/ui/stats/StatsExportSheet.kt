@@ -2,6 +2,7 @@
 
 package tk.glucodata.ui.stats
 
+import tk.glucodata.ui.components.StyledCheckbox
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -32,7 +33,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -912,7 +912,7 @@ private fun SectionCheckboxRow(
                 .weight(1f)
                 .padding(end = 12.dp)
         )
-        Checkbox(
+        StyledCheckbox(
             checked = checked,
             onCheckedChange = null
         )

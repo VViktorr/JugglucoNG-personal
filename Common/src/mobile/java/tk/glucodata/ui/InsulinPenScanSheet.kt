@@ -4,6 +4,7 @@
 )
 
 package tk.glucodata.ui
+import tk.glucodata.ui.components.StyledCheckbox
 import tk.glucodata.ui.components.rememberExpandedModalSheetState
 
 import androidx.compose.material3.FilterChipDefaults
@@ -24,7 +25,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -235,7 +235,7 @@ private fun DoseRow(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Checkbox(checked = checked, onCheckedChange = onCheckedChange)
+            StyledCheckbox(checked = checked, onCheckedChange = onCheckedChange)
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(

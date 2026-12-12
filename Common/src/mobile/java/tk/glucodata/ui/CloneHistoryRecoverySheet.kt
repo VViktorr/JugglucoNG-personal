@@ -2,6 +2,8 @@
 
 package tk.glucodata.ui
 
+import tk.glucodata.ui.components.StyledCheckbox
+import tk.glucodata.ui.components.StyledRadioButton
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,7 +20,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -26,7 +27,6 @@ import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -435,7 +435,7 @@ private fun CloneHistoryModeOption(
             this.selected = selected
         },
         trailingContent = {
-            RadioButton(selected = selected, onClick = null, enabled = enabled)
+            StyledRadioButton(selected = selected, onClick = null, enabled = enabled)
         },
     )
 }
@@ -462,7 +462,7 @@ private fun CloneHistoryCategoryRow(
             toggleableState = ToggleableState(checked)
         },
         trailingContent = {
-            Checkbox(checked = checked, onCheckedChange = null, enabled = enabled)
+            StyledCheckbox(checked = checked, onCheckedChange = null, enabled = enabled)
         },
     )
 }

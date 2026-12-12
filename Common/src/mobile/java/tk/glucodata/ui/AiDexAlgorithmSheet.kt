@@ -1,4 +1,5 @@
 package tk.glucodata.ui
+import tk.glucodata.ui.components.StyledRadioButton
 import tk.glucodata.ui.components.rememberExpandedModalSheetState
 
 import androidx.compose.animation.AnimatedVisibility
@@ -20,7 +21,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -75,7 +75,7 @@ internal fun AiDexAlgorithmSheet(serial: String, selection: Int, onSelect: (Int)
                                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Spacer(Modifier.width(16.dp))
-                            RadioButton(selected, onClick = null)
+                            StyledRadioButton(selected, onClick = null)
                         }
                     }
                 }

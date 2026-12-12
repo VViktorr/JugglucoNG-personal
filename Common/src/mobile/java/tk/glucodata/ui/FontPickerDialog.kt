@@ -1,5 +1,6 @@
 package tk.glucodata.ui
 
+import tk.glucodata.ui.components.StyledRadioButton
 import tk.glucodata.ui.util.appButtonShapes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -24,7 +25,7 @@ internal fun FontPickerDialog(current: FontCatalog.Family, onSelect: (FontCatalo
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 FontCatalog.Family.values().forEach { family ->
                     Row(Modifier.fillMaxWidth().clickable { onSelect(family) }.padding(vertical = 8.dp)) {
-                        RadioButton(selected = current == family, onClick = { onSelect(family) })
+                        StyledRadioButton(selected = current == family, onClick = { onSelect(family) })
                         Text(family.displayName(context), fontFamily = family.composeFamily(context), modifier = Modifier.padding(12.dp))
                     }
                 }
