@@ -36,7 +36,8 @@ fun ExpandableEditorCard(
     headerControls: @Composable RowScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Surface(modifier = modifier.fillMaxWidth(), shape = cardShape(CardPosition.SINGLE), color = containerColor) {
+    Surface(border = settingsCardBorder(), shadowElevation = settingsCardShadow(),
+        modifier = modifier.fillMaxWidth(), shape = cardShape(CardPosition.SINGLE), color = containerColor) {
         Column {
             Row(
                 modifier = Modifier.fillMaxWidth().clickable(enabled = enabled, onClick = onToggleExpanded)

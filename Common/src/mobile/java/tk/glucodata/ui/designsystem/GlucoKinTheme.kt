@@ -45,7 +45,9 @@ internal object Design {
         prefs.getInt("tileIconDp", 24),
         prefs.getInt("navIconDp", 24),
         prefs.getInt("sliderPercent", 100),
-        prefs.getInt("choicePercent", 100)))
+        prefs.getInt("choicePercent", 100),
+        prefs.getInt("settingsBorderDp", 0),
+        prefs.getInt("settingsShadowDp", 0)))
         private set
     var styles by mutableStateOf(read())
         private set
@@ -68,7 +70,9 @@ internal object Design {
             .putInt("tileIconDp", options.tileIconDp)
             .putInt("navIconDp", options.navIconDp)
             .putInt("sliderPercent", options.sliderPercent)
-            .putInt("choicePercent", options.choicePercent).apply()
+            .putInt("choicePercent", options.choicePercent)
+            .putInt("settingsBorderDp", options.settingsBorderDp)
+            .putInt("settingsShadowDp", options.settingsShadowDp).apply()
         controls = options
         accent = color
         styles = values.toMap()

@@ -1,5 +1,7 @@
 package tk.glucodata.ui.components
 
+import tk.glucodata.ui.designsystem.Design
+import tk.glucodata.ui.designsystem.LocalPreviewControls
 import tk.glucodata.ui.designsystem.LocalSkin
 import tk.glucodata.ui.designsystem.radius
 import tk.glucodata.ui.designsystem.spacing
@@ -61,6 +63,8 @@ fun ExpandableSettingsCard(
     )
 
     Surface(
+        border = settingsCardBorder(),
+        shadowElevation = settingsCardShadow(),
         modifier = modifier.fillMaxWidth(),
         shape = cardShape(position, LocalSkin.current.radius(12.dp)),
         color = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -139,6 +143,8 @@ fun DisclosingSwitchCard(
 ) {
     val tint = iconTint ?: MaterialTheme.colorScheme.primary
     Surface(
+        border = settingsCardBorder(),
+        shadowElevation = settingsCardShadow(),
         modifier = Modifier.fillMaxWidth().settingsSearchAnchor(searchAnchor, cardShape(position, LocalSkin.current.radius(12.dp))),
         shape = cardShape(position, LocalSkin.current.radius(12.dp)),
         color = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -295,6 +301,8 @@ fun SettingsItem(
 ) {
     val shape = if (animatePosition) animatedCardShape(position, LocalSkin.current.radius(12.dp)) else cardShape(position, LocalSkin.current.radius(12.dp))
     Surface(
+        border = settingsCardBorder(),
+        shadowElevation = settingsCardShadow(),
         onClick = onClick ?: {},
         enabled = onClick != null,
         modifier = modifier
@@ -447,6 +455,8 @@ fun MasterSwitchCard(
     enabled: Boolean = true,
 ) {
     Surface(
+        border = settingsCardBorder(),
+        shadowElevation = settingsCardShadow(),
         modifier = modifier
             .fillMaxWidth()
             .toggleable(
@@ -499,6 +509,8 @@ fun SettingsControlsCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(
+        border = settingsCardBorder(),
+        shadowElevation = settingsCardShadow(),
         modifier = modifier.fillMaxWidth(),
         shape = if (animatePosition) animatedCardShape(position, LocalSkin.current.radius(12.dp)) else cardShape(position, LocalSkin.current.radius(12.dp)),
         color = containerColor
@@ -649,6 +661,8 @@ fun DangerItem(
     }
     
     Surface(
+        border = settingsCardBorder(),
+        shadowElevation = settingsCardShadow(),
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         shape = cardShape(position, LocalSkin.current.radius(12.dp)),
@@ -679,3 +693,15 @@ fun DangerItem(
 }
 
 enum class DangerSeverity { LOW, MEDIUM, HIGH }
+
+@Composable
+internal fun settingsCardBorder(): androidx.compose.foundation.BorderStroke? {
+    val width = (LocalPreviewControls.current ?: Design.controls).settingsBorderDp
+    return if (width == 0) null else androidx.compose.foundation.BorderStroke(
+        width.dp, MaterialTheme.colorScheme.outlineVariant
+    )
+}
+
+@Composable
+internal fun settingsCardShadow(): Dp =
+    (LocalPreviewControls.current ?: Design.controls).settingsShadowDp.dp

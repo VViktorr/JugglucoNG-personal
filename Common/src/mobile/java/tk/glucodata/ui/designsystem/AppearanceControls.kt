@@ -79,6 +79,12 @@ internal fun DisplayOptions(profile: AppearanceProfile, update: (AppearanceProfi
 @Composable
 internal fun ShapeOptions(options: Controls, change: (Controls) -> Unit) {
     ProfileSlider(R.string.design_corners, options.corners, 150, "%") { change(options.copy(corners = it)) }
+    ProfileSlider(R.string.design_settings_border, options.settingsBorderDp, 3, " dp") {
+        change(options.copy(settingsBorderDp = it))
+    }
+    ProfileSlider(R.string.design_settings_shadow, options.settingsShadowDp, 6, " dp") {
+        change(options.copy(settingsShadowDp = it))
+    }
     ProfileSlider(R.string.design_buttons, options.buttons, 50, "%") { change(options.copy(buttons = it)) }
     ProfileSlider(R.string.design_switch_corners, options.switchCorners, 50, "%") {
         change(options.copy(switchCorners = it))

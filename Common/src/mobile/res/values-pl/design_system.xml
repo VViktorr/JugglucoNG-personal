@@ -76,4 +76,6 @@
     <string name="design_inputs">Suwaki i pola wyboru</string>
     <string name="design_slider_height">Wysokość suwaków</string>
     <string name="design_choice_size">Rozmiar symboli wyboru</string>
+    <string name="design_settings_border">Grubość obramowania kart ustawień</string>
+    <string name="design_settings_shadow">Wysokość cienia kart ustawień</string>
 </resources>

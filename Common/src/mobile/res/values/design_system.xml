@@ -76,4 +76,6 @@
     <string name="design_inputs">Sliders and selection controls</string>
     <string name="design_slider_height">Slider height</string>
     <string name="design_choice_size">Selection indicator size</string>
+    <string name="design_settings_border">Settings card border width</string>
+    <string name="design_settings_shadow">Settings card shadow elevation</string>
 </resources>
