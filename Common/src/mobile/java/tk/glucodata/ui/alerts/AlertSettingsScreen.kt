@@ -718,6 +718,8 @@ fun CustomAlertCard(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = cardShape(position, LocalSkin.current.radius(12.dp)),
+        border = tk.glucodata.ui.components.settingsCardBorder(),
+        shadowElevation = tk.glucodata.ui.components.settingsCardShadow(),
         color = if (alert.enabled) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainer
     ) {
         Column {
@@ -731,7 +733,7 @@ fun CustomAlertCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // Colored icon container (Identical to AlertCard)
-                IconTile(icon = icon, tint = accentColor)
+                IconTile(icon = icon, tint = accentColor, motionTrigger = isExpanded to alert.enabled)
 
                 // Title and subtitle
                 Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
@@ -1112,6 +1114,8 @@ internal fun ExpandableAlarmCard(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = cardShape(position, LocalSkin.current.radius(12.dp)),
+        border = tk.glucodata.ui.components.settingsCardBorder(),
+        shadowElevation = tk.glucodata.ui.components.settingsCardShadow(),
         color = if (enabled) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainer
     ) {
         Column {
@@ -1127,7 +1131,7 @@ internal fun ExpandableAlarmCard(
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    IconTile(icon = icon, tint = accentColor)
+                    IconTile(icon = icon, tint = accentColor, motionTrigger = isExpanded to enabled)
 
                     // Title and subtitle
                     Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {

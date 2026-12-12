@@ -1097,7 +1097,7 @@ fun MainApp(themeMode: ThemeMode, onThemeChanged: (ThemeMode) -> Unit) {
                                                 )
                                             }
                                         },
-                                        label = if (Design.controls.navLabels) {
+                                        label = if (Design.controls.navLabels && (!Design.controls.selectedLabelOnly || isSelected)) {
                                             { FontScaleCap { AdaptiveNavigationLabel(item.label, navLabelSize) } }
                                         } else null,
                                         selected = isSelected,
@@ -1140,7 +1140,7 @@ fun MainApp(themeMode: ThemeMode, onThemeChanged: (ThemeMode) -> Unit) {
                                                 )
                                             }
                                         },
-                                        label = if (Design.controls.navLabels) ({ FontScaleCap { Text(item.label) } }) else null,
+                                        label = if (Design.controls.navLabels && (!Design.controls.selectedLabelOnly || isSelected)) ({ FontScaleCap { Text(item.label) } }) else null,
                                         selected = isSelected,
                                         onClick = { onNavItemClick(item.route) },
                                         interactionSource = interactionSource

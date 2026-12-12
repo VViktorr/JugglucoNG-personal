@@ -246,6 +246,8 @@ internal fun GlycemicOverviewCard(
     )
 
     Card(
+        border = tk.glucodata.ui.designsystem.contentBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = tk.glucodata.ui.designsystem.contentShadow()),
         modifier = modifier
             .fillMaxWidth()
             // A tap anywhere off the rows clears the highlight, as the ring's centre did.

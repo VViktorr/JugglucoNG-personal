@@ -17,6 +17,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
@@ -88,7 +89,7 @@ fun ExpandableSettingsCard(
                 }
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconTile(icon = icon, tint = tint)
+                    IconTile(icon = icon, tint = tint, motionTrigger = expanded)
                     Spacer(Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(text = title, style = MaterialTheme.typography.titleMedium)
@@ -163,7 +164,7 @@ fun DisclosingSwitchCard(
                 }
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconTile(icon = icon, tint = tint)
+                    IconTile(icon = icon, tint = tint, motionTrigger = checked)
                     Spacer(Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(text = title, style = MaterialTheme.typography.titleMedium)
@@ -301,11 +302,13 @@ fun SettingsItem(
     searchAnchor: String? = null,
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
 ) {
+    val iconPress = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     val shape = if (animatePosition) animatedCardShape(position, LocalSkin.current.radius(12.dp)) else cardShape(position, LocalSkin.current.radius(12.dp))
     Surface(
         border = settingsCardBorder(),
         shadowElevation = settingsCardShadow(),
         onClick = onClick ?: {},
+        interactionSource = iconPress,
         enabled = onClick != null,
         modifier = modifier
             .fillMaxWidth()
@@ -331,6 +334,7 @@ fun SettingsItem(
                     IconTile(
                         icon = icon,
                         tint = tint,
+                        motionTrigger = iconPress.collectIsPressedAsState().value,
                         containerColor = if (iconTint != null) tint.copy(alpha = IconTileDefaults.ContainerAlpha) else Color.Transparent,
                     )
                     Spacer(Modifier.width(IconTileDefaults.Gap))
@@ -481,6 +485,7 @@ fun MasterSwitchCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconTile(
                     icon = icon,
+                    motionTrigger = checked,
                     tint = if (checked) iconTint else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.width(IconTileDefaults.Gap))

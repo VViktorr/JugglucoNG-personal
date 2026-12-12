@@ -204,3 +204,40 @@ internal fun InputOptions(options: Controls, change: (Controls) -> Unit) {
         }
     }
 }
+
+@Composable
+internal fun readingStyle(base: androidx.compose.ui.text.TextStyle, options: Controls): androidx.compose.ui.text.TextStyle {
+    val family = FontCatalog.Family.values().firstOrNull { it.name == options.readingFont }
+    val ratio = options.readingSize / 100f
+    val unset = androidx.compose.ui.unit.TextUnit.Unspecified
+    return base.copy(
+        fontFamily = family?.composeFamily(LocalContext.current) ?: base.fontFamily,
+        fontWeight = if (options.readingBold) androidx.compose.ui.text.font.FontWeight.Bold else base.fontWeight,
+        fontSize = if (base.fontSize == unset) unset else base.fontSize * ratio,
+        lineHeight = if (base.lineHeight == unset) unset else base.lineHeight * ratio
+    )
+}
+
+@Composable
+internal fun ReadingOptions(options: Controls, change: (Controls) -> Unit) {
+    val context = LocalContext.current
+    val families = FontCatalog.Family.values()
+    var open by remember { mutableStateOf(false) }
+    Text(stringResource(R.string.design_reading_font))
+    Box {
+        OutlinedButton({ open = true }, Modifier.fillMaxWidth()) {
+            Text(families.firstOrNull { it.name == options.readingFont }?.displayName(context)
+                ?: stringResource(R.string.design_inherit_font))
+        }
+        DropdownMenu(open, { open = false }) {
+            DropdownMenuItem(text = { Text(stringResource(R.string.design_inherit_font)) },
+                onClick = { change(options.copy(readingFont = "")); open = false })
+            families.forEach { family ->
+                DropdownMenuItem(text = { Text(family.displayName(context), fontFamily = family.composeFamily(context)) },
+                    onClick = { change(options.copy(readingFont = family.name)); open = false })
+            }
+        }
+    }
+    ProfileSlider(R.string.design_reading_size, options.readingSize, 120, "%", 75) { change(options.copy(readingSize = it)) }
+    ProfileToggle(R.string.design_reading_bold, options.readingBold, options.checkmark) { change(options.copy(readingBold = it)) }
+}

@@ -995,6 +995,8 @@ private fun LoadingCard() {
     )
 
     Card(
+        border = tk.glucodata.ui.designsystem.contentBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = tk.glucodata.ui.designsystem.contentShadow()),
         shape = StatsCardShape,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -1024,6 +1026,8 @@ private fun LoadingCard() {
 @Composable
 private fun RangeLoadingCard() {
     Card(
+        border = tk.glucodata.ui.designsystem.contentBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = tk.glucodata.ui.designsystem.contentShadow()),
         shape = RoundedCornerShape(LocalSkin.current.radius(20.dp)),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -1062,6 +1066,8 @@ private fun RangeLoadingCard() {
 @Composable
 private fun EmptyStateCard(title: String, subtitle: String) {
     Card(
+        border = tk.glucodata.ui.designsystem.contentBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = tk.glucodata.ui.designsystem.contentShadow()),
         shape = StatsCardShape,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -1257,6 +1263,8 @@ private fun PatternsCard(
     }
 
     Card(
+        border = tk.glucodata.ui.designsystem.contentBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = tk.glucodata.ui.designsystem.contentShadow()),
         shape = StatsCardShape,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow
@@ -2004,6 +2012,8 @@ private fun TemperatureOverviewCard(temperaturePoints: List<TemperaturePoint>) {
     }
 
     Card(
+        border = tk.glucodata.ui.designsystem.contentBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = tk.glucodata.ui.designsystem.contentShadow()),
         shape = StatsCardShape,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer
@@ -2269,6 +2279,8 @@ private fun InsightsCard(insights: List<StatsInsight>) {
         exit = fadeOut(animationSpec = tween(180)) + slideOutVertically(targetOffsetY = { it / 5 })
     ) {
         Card(
+            border = tk.glucodata.ui.designsystem.contentBorder(),
+            elevation = CardDefaults.cardElevation(defaultElevation = tk.glucodata.ui.designsystem.contentShadow()),
             shape = StatsCardShape,
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerLow

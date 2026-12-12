@@ -333,6 +333,8 @@ internal object SettingsSearchIndex {
             action(SettingsSearchAction.THEME), keywords = listOf(R.string.theme_store_title, R.string.design_accent, R.string.design_custom_accent, R.string.design_nav_labels, R.string.design_corners,
                 R.string.design_content_border, R.string.design_content_shadow, R.string.design_speed,
                 R.string.design_settings_border, R.string.design_settings_shadow,
+                R.string.design_icon_motion, R.string.design_icon_speed, R.string.design_active_label,
+                R.string.design_reading_size, R.string.design_reading_font, R.string.design_reading_bold,
                 R.string.design_inputs, R.string.design_slider_height, R.string.design_choice_size,
                 R.string.design_switch_corners, R.string.design_tile_size, R.string.design_nav_size,
                 R.string.design_buttons, R.string.design_switch, R.string.design_motion, R.string.design_padding,

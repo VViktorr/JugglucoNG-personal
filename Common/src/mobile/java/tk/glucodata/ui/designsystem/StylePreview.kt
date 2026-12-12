@@ -1,6 +1,11 @@
 package tk.glucodata.ui.designsystem
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableIntStateOf
+import tk.glucodata.ui.TabGlyph
+import tk.glucodata.ui.TabIcon
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -57,21 +62,29 @@ internal fun StylePreview(area: Area, skin: Skin, model: tk.glucodata.ui.viewmod
                     modifier = Modifier.fillMaxWidth()
                 )
                 Area.NAV -> Row(Modifier.fillMaxWidth()) {
+                    val active = remember { mutableIntStateOf(2) }
+                    val glyphs = listOf(TabGlyph.STATISTICS, TabGlyph.JOURNAL, TabGlyph.DASHBOARD, TabGlyph.SENSORS, TabGlyph.SETTINGS)
+                    val filled = listOf(Symbols.BarChartFilled, Symbols.EditNoteFilled, Symbols.LegendToggleFilled,
+                        Symbols.SensorsFilled, Symbols.SettingsFilled)
                     val tabs = listOf(
                         Symbols.BarChart to R.string.statistics_title,
                         Symbols.EditNote to R.string.journal_title,
-                        Symbols.LegendToggleFilled to R.string.dashboard,
+                        Symbols.LegendToggle to R.string.dashboard,
                         Symbols.Sensors to R.string.sensors_title,
                         Symbols.Settings to R.string.settings
                     )
                     tabs.forEachIndexed { index, (icon, label) ->
-                        Column(Modifier.weight(1f), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                        val selected = active.intValue == index
+                        Column(Modifier.weight(1f).selectable(selected, role = androidx.compose.ui.semantics.Role.Tab) {
+                            active.intValue = index
+                        }.heightIn(min = 48.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
                             Surface(shape = RoundedCornerShape(50),
-                                color = if (index == 2) colors.secondaryContainer else background,
-                                contentColor = if (index == 2) colors.onSecondaryContainer else colors.onSurface) {
-                                Icon(icon, stringResource(label), Modifier.padding(horizontal = 6.dp, vertical = 4.dp).size(options.navIconDp.dp))
+                                color = if (selected) colors.secondaryContainer else background,
+                                contentColor = if (selected) colors.onSecondaryContainer else colors.onSurface) {
+                                TabIcon(selected, filled[index], icon, stringResource(label), glyphs[index],
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp))
                             }
-                            if (options.navLabels) Text(stringResource(label), maxLines = 1,
+                            if (options.navLabels && (!options.selectedLabelOnly || selected)) Text(stringResource(label), maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                                 style = MaterialTheme.typography.labelSmall)
                         }

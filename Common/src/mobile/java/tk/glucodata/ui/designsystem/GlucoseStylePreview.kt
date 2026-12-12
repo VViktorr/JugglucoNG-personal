@@ -68,7 +68,7 @@ internal fun GlucoseStylePreview(skin: Skin, model: DashboardViewModel, options:
                 Row(Modifier.fillMaxWidth().padding(horizontal = skin.spacingFor(options), vertical = 4.dp),
                     horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                     Text(String.format(Locale.getDefault(), if (mmol) "%.1f" else "%.0f", value),
-                        color = ink, style = MaterialTheme.typography.titleLarge)
+                        color = ink, style = readingStyle(MaterialTheme.typography.titleLarge, options))
                     Spacer(Modifier.width(10.dp))
                     Text(if (rate < 0f) "↘" else if (rate > 0f) "↗" else "→",
                         color = arrow, style = MaterialTheme.typography.titleLarge)

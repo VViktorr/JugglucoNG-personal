@@ -725,8 +725,10 @@ private fun resolveHeroLayout(
     // smaller, so the scaled value + chip cluster fills the SAME pinned height.
     val singleVerticalPadding = if (compact) 8.dp else 12.dp
     val verticalPadding = if (peers.any) 4.dp else singleVerticalPadding
-    val unscaledPrimaryStyle = (if (compact) typography.displayMedium else typography.displayLargeExpressive)
-        .copy(fontFeatureSettings = "tnum")
+    val unscaledPrimaryStyle = tk.glucodata.ui.designsystem.readingStyle(
+        (if (compact) typography.displayMedium else typography.displayLargeExpressive)
+            .copy(fontFeatureSettings = "tnum"), tk.glucodata.ui.designsystem.Design.controls
+    )
     val contentMinHeight = DashboardBarHeight
     val availableValueHeight = if (peers.any) 36.dp else contentMinHeight - singleVerticalPadding * 2
     val valueHeight = with(density) {
@@ -1838,8 +1840,8 @@ fun RecentReadingsCard(
             // User Request: "readings row card 2 bottom edges 4dp radius"
             // Top: 16dp (Standard), Bottom: 4dp (Continuity)
             shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 4.dp, bottomEnd = 4.dp),
-            // User Request: "kill it" (shadows)
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+            border = tk.glucodata.ui.designsystem.contentBorder(),
+            elevation = CardDefaults.cardElevation(defaultElevation = tk.glucodata.ui.designsystem.contentShadow())
         ) {
             Column {
                 leadingRows?.invoke()
@@ -2068,7 +2070,8 @@ fun CalibrationsCard(
             containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
         ),
         shape = RoundedCornerShape(16.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+        border = tk.glucodata.ui.designsystem.contentBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = tk.glucodata.ui.designsystem.contentShadow())
     ) {
         Column {
             DashboardCalibrationActions(

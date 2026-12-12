@@ -28,9 +28,17 @@ internal data class Controls(
     val settingsShadowDp: Int = 0,
     val contentBorderDp: Int = 0,
     val contentShadowDp: Int = 0,
-    val controlSpeed: Int = 100
+    val controlSpeed: Int = 100,
+    val iconMotion: Int = 2,
+    val iconSpeed: Int = 100,
+    val selectedLabelOnly: Boolean = false,
+    val readingSize: Int = 100,
+    val readingBold: Boolean = false,
+    val readingFont: String = ""
 ) {
     init {
+        require(iconMotion in 0..2 && iconSpeed in 50..200 && readingSize in 75..120)
+        require(readingFont.isEmpty() || FontCatalog.Family.values().any { it.name == readingFont })
         require(contentBorderDp in 0..3 && contentShadowDp in 0..6 && controlSpeed in 50..200)
         require(settingsBorderDp in 0..3 && settingsShadowDp in 0..6)
         require(sliderPercent in 65..115 && choicePercent in 85..115)
@@ -86,6 +94,12 @@ internal data class AppearanceProfile(
         put("contentBorderDp", controls.contentBorderDp)
         put("contentShadowDp", controls.contentShadowDp)
         put("controlSpeed", controls.controlSpeed)
+        put("iconMotion", controls.iconMotion)
+        put("iconSpeed", controls.iconSpeed)
+        put("selectedLabelOnly", controls.selectedLabelOnly)
+        put("readingSize", controls.readingSize)
+        put("readingBold", controls.readingBold)
+        put("readingFont", controls.readingFont)
         put("areas", JSONObject().apply {
             styles.forEach { (area, skin) -> put(area.name, skin.name) }
         })
@@ -128,7 +142,13 @@ internal data class AppearanceProfile(
                 json.optInt("settingsShadowDp", 0),
                 json.optInt("contentBorderDp", 0),
                 json.optInt("contentShadowDp", 0),
-                json.optInt("controlSpeed", 100)),
+                json.optInt("controlSpeed", 100),
+                json.optInt("iconMotion", 2),
+                json.optInt("iconSpeed", 100),
+                json.optBoolean("selectedLabelOnly", false),
+                json.optInt("readingSize", 100),
+                json.optBoolean("readingBold", false),
+                json.optString("readingFont", "")),
             json.getBoolean("tile_feedback"), json.getBoolean("navigation_feedback"), json.getBoolean("chart_feedback")
         )
     }

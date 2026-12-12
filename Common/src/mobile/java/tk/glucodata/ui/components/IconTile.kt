@@ -30,6 +30,7 @@ fun IconTile(
     modifier: Modifier = Modifier,
     containerColor: Color = tint.copy(alpha = IconTileDefaults.ContainerAlpha),
     contentDescription: String? = null,
+    motionTrigger: Any? = null,
 ) {
     Surface(
         modifier = modifier.size(IconTileDefaults.Size),
@@ -46,7 +47,7 @@ fun IconTile(
                 imageVector = icon,
                 contentDescription = contentDescription,
                 modifier = Modifier.size((tk.glucodata.ui.designsystem.LocalPreviewControls.current
-                    ?: tk.glucodata.ui.designsystem.Design.controls).tileIconDp.dp),
+                    ?: tk.glucodata.ui.designsystem.Design.controls).tileIconDp.dp).iconMotion(icon.name, motionTrigger, tint),
             )
         }
     }

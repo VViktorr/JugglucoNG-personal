@@ -178,6 +178,9 @@ internal fun Personalization(model: tk.glucodata.ui.viewmodel.DashboardViewModel
                         OptionsGroup(R.string.design_inputs) {
                             InputOptions(options) { profile = profile.copy(controls = it); message = 0 }
                         }
+                        OptionsGroup(R.string.design_icon_motion) {
+                            IconOptions(options) { profile = profile.copy(controls = it); message = 0 }
+                        }
                         OptionsGroup(R.string.design_motion) {
                             MotionOptions(options) { profile = profile.copy(controls = it); message = 0 }
                         }
@@ -202,6 +205,13 @@ internal fun Personalization(model: tk.glucodata.ui.viewmodel.DashboardViewModel
                             profile = profile.copy(controls = options.copy(navLabels = it))
                             message = 0
                         }
+                        if (options.navLabels) ProfileToggle(R.string.design_active_label, options.selectedLabelOnly, options.checkmark) {
+                            profile = profile.copy(controls = options.copy(selectedLabelOnly = it))
+                            message = 0
+                        }
+                    }
+                    if (selected == Area.HERO) {
+                        ReadingOptions(options) { profile = profile.copy(controls = it); message = 0 }
                     }
                     if (selected == Area.HERO || selected == Area.BARS) {
                         val glucose = selected == Area.HERO

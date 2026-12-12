@@ -50,7 +50,13 @@ internal object Design {
         prefs.getInt("settingsShadowDp", 0),
         prefs.getInt("contentBorderDp", 0),
         prefs.getInt("contentShadowDp", 0),
-        prefs.getInt("controlSpeed", 100)))
+        prefs.getInt("controlSpeed", 100),
+        prefs.getInt("iconMotion", 2),
+        prefs.getInt("iconSpeed", 100),
+        prefs.getBoolean("selectedLabelOnly", false),
+        prefs.getInt("readingSize", 100),
+        prefs.getBoolean("readingBold", false),
+        prefs.getString("readingFont", "").orEmpty()))
         private set
     var styles by mutableStateOf(read())
         private set
@@ -78,7 +84,13 @@ internal object Design {
             .putInt("settingsShadowDp", options.settingsShadowDp)
             .putInt("contentBorderDp", options.contentBorderDp)
             .putInt("contentShadowDp", options.contentShadowDp)
-            .putInt("controlSpeed", options.controlSpeed).apply()
+            .putInt("controlSpeed", options.controlSpeed)
+            .putInt("iconMotion", options.iconMotion)
+            .putInt("iconSpeed", options.iconSpeed)
+            .putBoolean("selectedLabelOnly", options.selectedLabelOnly)
+            .putInt("readingSize", options.readingSize)
+            .putBoolean("readingBold", options.readingBold)
+            .putString("readingFont", options.readingFont).apply()
         controls = options
         accent = color
         styles = values.toMap()
