@@ -2,6 +2,8 @@
 
 package tk.glucodata.ui.components
 
+import tk.glucodata.ui.designsystem.contentBorder
+import tk.glucodata.ui.designsystem.contentShadow
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -103,6 +105,8 @@ fun DeviceCard(
         label = "device_container",
     )
     Card(
+        border = contentBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = contentShadow()),
         modifier = modifier.fillMaxWidth(),
         shape = DeviceCardDefaults.Shape,
         colors = CardDefaults.cardColors(containerColor = container),

@@ -1,5 +1,7 @@
 package tk.glucodata.ui.components
 
+import tk.glucodata.ui.designsystem.controlStiffness
+import tk.glucodata.ui.designsystem.effectControls
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -61,7 +63,7 @@ fun StyledSwitch(
             )
         }
     } else null
-    if (cornerPercent == 50) {
+    if (cornerPercent == 50 && effectControls().controlSpeed == 100) {
         Switch(checked = checked, onCheckedChange = onCheckedChange, modifier = modifier,
             enabled = enabled, interactionSource = interactionSource, colors = colors, thumbContent = mark)
     } else {
@@ -88,18 +90,19 @@ private fun ShapedSwitch(
             enabled = enabled, role = Role.Switch, onValueChange = onChange)
         .heightIn(min = 48.dp)
     val shape = RoundedCornerShape(corners.coerceIn(0, 50))
+    val stiffness = controlStiffness()
     val track by animateColorAsState(when {
         checked && enabled -> colors.checkedTrackColor
         checked -> colors.disabledCheckedTrackColor
         enabled -> colors.uncheckedTrackColor
         else -> colors.disabledUncheckedTrackColor
-    }, label = "SwitchTrack")
+    }, animationSpec = androidx.compose.animation.core.spring(stiffness = stiffness), label = "SwitchTrack")
     val thumb by animateColorAsState(when {
         checked && enabled -> colors.checkedThumbColor
         checked -> colors.disabledCheckedThumbColor
         enabled -> colors.uncheckedThumbColor
         else -> colors.disabledUncheckedThumbColor
-    }, label = "SwitchThumb")
+    }, animationSpec = androidx.compose.animation.core.spring(stiffness = stiffness), label = "SwitchThumb")
     val outline = when {
         checked && enabled -> colors.checkedBorderColor
         checked -> colors.disabledCheckedBorderColor
@@ -110,8 +113,8 @@ private fun ShapedSwitch(
         pressed && enabled -> 28.dp
         checked || mark != null -> 24.dp
         else -> 16.dp
-    }, label = "SwitchSize")
-    val travel by animateDpAsState(if (checked) 20.dp else 0.dp, label = "SwitchPosition")
+    }, animationSpec = androidx.compose.animation.core.spring(stiffness = stiffness), label = "SwitchSize")
+    val travel by animateDpAsState(if (checked) 20.dp else 0.dp, animationSpec = androidx.compose.animation.core.spring(stiffness = stiffness), label = "SwitchPosition")
     Box(input, contentAlignment = Alignment.Center) {
         Box(Modifier.size(52.dp, 32.dp).background(track, shape).border(2.dp, outline, shape),
             contentAlignment = Alignment.CenterStart) {

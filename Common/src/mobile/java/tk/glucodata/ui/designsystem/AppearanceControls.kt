@@ -85,6 +85,19 @@ internal fun ShapeOptions(options: Controls, change: (Controls) -> Unit) {
     ProfileSlider(R.string.design_settings_shadow, options.settingsShadowDp, 6, " dp") {
         change(options.copy(settingsShadowDp = it))
     }
+    ProfileSlider(R.string.design_content_border, options.contentBorderDp, 3, " dp") {
+        change(options.copy(contentBorderDp = it))
+    }
+    ProfileSlider(R.string.design_content_shadow, options.contentShadowDp, 6, " dp") {
+        change(options.copy(contentShadowDp = it))
+    }
+    CompositionLocalProvider(LocalPreviewControls provides options) {
+        Surface(modifier = Modifier.fillMaxWidth().padding(10.dp), shape = MaterialTheme.shapes.large,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh, border = contentBorder(),
+            shadowElevation = contentShadow()) {
+            Text(stringResource(R.string.design_card_example), modifier = Modifier.padding(16.dp))
+        }
+    }
     ProfileSlider(R.string.design_buttons, options.buttons, 50, "%") { change(options.copy(buttons = it)) }
     ProfileSlider(R.string.design_switch_corners, options.switchCorners, 50, "%") {
         change(options.copy(switchCorners = it))
@@ -155,6 +168,14 @@ internal fun TextAndLayout(profile: AppearanceProfile, skin: Skin, change: (Cont
 
 @Composable
 internal fun MotionOptions(options: Controls, change: (Controls) -> Unit) {
+    ProfileSlider(R.string.design_speed, options.controlSpeed, 200, "%", 50) {
+        change(options.copy(controlSpeed = it))
+    }
+    var sample by remember { mutableStateOf(false) }
+    CompositionLocalProvider(LocalPreviewControls provides options) {
+        StyledSwitch(sample, { sample = it }, cornerPercent = options.switchCorners,
+            showCheckmark = options.checkmark, showOffMark = options.offMark)
+    }
     val labels = listOf(R.string.design_motion_skin, R.string.design_motion_standard, R.string.design_motion_expressive)
     labels.forEachIndexed { index, label ->
         Row(Modifier.fillMaxWidth().selectable(selected = options.motion == index, role = Role.RadioButton,

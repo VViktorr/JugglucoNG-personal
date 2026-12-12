@@ -1,5 +1,7 @@
 package tk.glucodata.ui.components
 
+import tk.glucodata.ui.designsystem.contentBorder
+import tk.glucodata.ui.designsystem.contentShadow
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.scaleIn
@@ -37,6 +39,8 @@ fun NoSensorCard(
         enter = fadeIn() + scaleIn(initialScale = 0.9f)
     ) {
         Card(
+            border = contentBorder(),
+            elevation = CardDefaults.cardElevation(defaultElevation = contentShadow()),
             modifier = modifier
                 .fillMaxWidth()
                 .padding(16.dp),

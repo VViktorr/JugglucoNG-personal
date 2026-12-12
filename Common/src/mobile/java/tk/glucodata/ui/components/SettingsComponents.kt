@@ -1,5 +1,6 @@
 package tk.glucodata.ui.components
 
+import tk.glucodata.ui.designsystem.controlStiffness
 import tk.glucodata.ui.designsystem.Design
 import tk.glucodata.ui.designsystem.LocalPreviewControls
 import tk.glucodata.ui.designsystem.LocalSkin
@@ -59,6 +60,7 @@ fun ExpandableSettingsCard(
     val tint = iconTint ?: MaterialTheme.colorScheme.primary
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
+        animationSpec = spring(stiffness = controlStiffness()),
         label = "expandableSettingsChevron"
     )
 
@@ -234,7 +236,7 @@ fun cardShape(position: CardPosition, radius: Dp = 12.dp): RoundedCornerShape {
 fun animatedCardShape(position: CardPosition, radius: Dp = 12.dp): RoundedCornerShape {
     val spec = spring<Dp>(
         dampingRatio = Spring.DampingRatioNoBouncy,
-        stiffness = Spring.StiffnessMediumLow
+        stiffness = controlStiffness(Spring.StiffnessMediumLow)
     )
     val topTarget = when (position) {
         CardPosition.SINGLE, CardPosition.TOP -> radius
@@ -519,7 +521,7 @@ fun SettingsControlsCard(
         // under its buttons, so the bottom padding and the gaps are 8dp, not 16.
         Column(
             modifier = Modifier
-                .animateContentSize()
+                .animateContentSize(animationSpec = spring(stiffness = controlStiffness(Spring.StiffnessMediumLow)))
                 .padding(start = LocalSkin.current.spacing, end = LocalSkin.current.spacing, top = 16.dp, bottom = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             content = content

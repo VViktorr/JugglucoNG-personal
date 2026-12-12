@@ -78,4 +78,8 @@
     <string name="design_choice_size">Selection indicator size</string>
     <string name="design_settings_border">Settings card border width</string>
     <string name="design_settings_shadow">Settings card shadow elevation</string>
+    <string name="design_content_border">Sensor, statistics and journal card border</string>
+    <string name="design_content_shadow">Sensor, statistics and journal card shadow</string>
+    <string name="design_speed">Switch and card animation speed</string>
+    <string name="design_card_example">Sample card</string>
 </resources>

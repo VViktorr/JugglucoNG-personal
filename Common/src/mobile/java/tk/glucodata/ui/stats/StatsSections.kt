@@ -1,6 +1,8 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
 package tk.glucodata.ui.stats
+import tk.glucodata.ui.designsystem.contentBorder
+import tk.glucodata.ui.designsystem.contentShadow
 import tk.glucodata.ui.components.rememberExpandedModalSheetState
 
 import androidx.compose.animation.AnimatedVisibility
@@ -90,6 +92,8 @@ internal fun RiskIndexCard(
 ) {
     var expanded by remember { mutableStateOf(false) }
     Card(
+        border = contentBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = contentShadow()),
         modifier = modifier
             .fillMaxWidth()
             .animateContentSize(),
@@ -317,6 +321,8 @@ internal fun EpisodesCard(
 ) {
     var showAll by remember { mutableStateOf(false) }
     Card(
+        border = contentBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = contentShadow()),
         modifier = modifier
             .fillMaxWidth()
             .animateContentSize(),
@@ -594,6 +600,8 @@ internal fun DayByDayCard(
     modifier: Modifier = Modifier
 ) {
     Card(
+        border = contentBorder(),
+        elevation = CardDefaults.cardElevation(defaultElevation = contentShadow()),
         modifier = modifier.fillMaxWidth(),
         shape = statsCardShape(30.dp, 20.dp),
         colors = CardDefaults.cardColors(

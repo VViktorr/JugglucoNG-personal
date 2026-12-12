@@ -78,4 +78,8 @@
     <string name="design_choice_size">Rozmiar symboli wyboru</string>
     <string name="design_settings_border">Grubość obramowania kart ustawień</string>
     <string name="design_settings_shadow">Wysokość cienia kart ustawień</string>
+    <string name="design_content_border">Obramowanie kart czujników, statystyk i dziennika</string>
+    <string name="design_content_shadow">Cień kart czujników, statystyk i dziennika</string>
+    <string name="design_speed">Szybkość animacji przełączników i kart</string>
+    <string name="design_card_example">Przykładowa karta</string>
 </resources>

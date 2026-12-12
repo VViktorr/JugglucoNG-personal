@@ -25,9 +25,13 @@ internal data class Controls(
     val sliderPercent: Int = 100,
     val choicePercent: Int = 100,
     val settingsBorderDp: Int = 0,
-    val settingsShadowDp: Int = 0
+    val settingsShadowDp: Int = 0,
+    val contentBorderDp: Int = 0,
+    val contentShadowDp: Int = 0,
+    val controlSpeed: Int = 100
 ) {
     init {
+        require(contentBorderDp in 0..3 && contentShadowDp in 0..6 && controlSpeed in 50..200)
         require(settingsBorderDp in 0..3 && settingsShadowDp in 0..6)
         require(sliderPercent in 65..115 && choicePercent in 85..115)
         require(switchCorners in 0..50 && tileIconDp in 18..32 && navIconDp in 18..28)
@@ -79,6 +83,9 @@ internal data class AppearanceProfile(
         put("choicePercent", controls.choicePercent)
         put("settingsBorderDp", controls.settingsBorderDp)
         put("settingsShadowDp", controls.settingsShadowDp)
+        put("contentBorderDp", controls.contentBorderDp)
+        put("contentShadowDp", controls.contentShadowDp)
+        put("controlSpeed", controls.controlSpeed)
         put("areas", JSONObject().apply {
             styles.forEach { (area, skin) -> put(area.name, skin.name) }
         })
@@ -118,7 +125,10 @@ internal data class AppearanceProfile(
                 json.optInt("sliderPercent", 100),
                 json.optInt("choicePercent", 100),
                 json.optInt("settingsBorderDp", 0),
-                json.optInt("settingsShadowDp", 0)),
+                json.optInt("settingsShadowDp", 0),
+                json.optInt("contentBorderDp", 0),
+                json.optInt("contentShadowDp", 0),
+                json.optInt("controlSpeed", 100)),
             json.getBoolean("tile_feedback"), json.getBoolean("navigation_feedback"), json.getBoolean("chart_feedback")
         )
     }

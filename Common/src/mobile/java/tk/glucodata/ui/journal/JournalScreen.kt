@@ -2,6 +2,8 @@
 
 package tk.glucodata.ui.journal
 
+import tk.glucodata.ui.designsystem.contentBorder
+import tk.glucodata.ui.designsystem.contentShadow
 import tk.glucodata.ui.designsystem.LocalSkin
 import tk.glucodata.ui.designsystem.radius
 import tk.glucodata.ui.designsystem.spacing
@@ -749,7 +751,8 @@ internal fun JournalMetricCard(
             MaterialTheme.colorScheme.surfaceContainerHighest
         ).copy(alpha = 0.68f),
         tonalElevation = 0.dp,
-        shadowElevation = 0.dp
+        border = contentBorder(),
+        shadowElevation = contentShadow()
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
